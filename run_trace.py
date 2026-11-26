@@ -36,6 +36,6 @@ print("Step 6: SEARCH BSIT ->", r, "| probes:", t.last_probes)
 print("\n--- Sample accounts (lookup only; log in comes in Week 15) ---")
 book = AccountBook()
 load_sample_accounts(book)
-for uid in ("251010123", "251010567", "STAFF-01"):
+for uid in ("251010123", "251010213", "STAFF-01"):
     a = book.find_account(uid)
     print("%s -> bucket %d | probes %d | %s" % (uid, hash_index(uid), book.last_probes, a))

@@ -12,11 +12,21 @@ SAMPLE_PROGRAMS = [
     ("S-8", "BSIE", "BS Industrial Engineering", "forty", 5), # not a number: must be rejected
 ]
 
+# Valid accounts loaded at startup (S-9 and S-10)
 # (user ID, user name, role, password)
 SAMPLE_ACCOUNTS = [
-    ("251010123", "Sample Student A", "Student", "pass2026"),
-    ("251010567", "Sample Student B", "Student", "pass2026"),
-    ("STAFF-01", "Sample Staff", "Staff", "staff2026"),
+    ("251010123", "Sample Student A", "Student", "pass2026"),  # S-9
+    ("STAFF-01", "Sample Staff", "Staff", "staff2026"),        # S-10
+]
+
+# Sample login attempts from Section 12 (S-9 to S-13)
+# (sample ID, user ID, password, should_succeed)
+SAMPLE_LOGINS = [
+    ("S-9", "251010123", "pass2026", True),    # valid student login
+    ("S-10", "STAFF-01", "staff2026", True),   # valid staff login
+    ("S-11", "251010123", "abc123", False),    # wrong password
+    ("S-12", "251010213", "pass2026", False),  # unknown ID (collides in bucket 6 with 251010123)
+    ("S-13", "", "pass2026", False),           # blank user ID
 ]
 
 
@@ -29,5 +39,6 @@ def load_sample_programs(tracker):
 
 
 def load_sample_accounts(book):
+    """Load the initial valid sample accounts (S-9 and S-10) into the account hash table."""
     for user_id, name, role, password in SAMPLE_ACCOUNTS:
         book.add_account(user_id, name, role, password)
