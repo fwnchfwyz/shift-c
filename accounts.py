@@ -1,0 +1,41 @@
+"""Sample account list in a second hash table, keyed by user ID.
+
+Week 14 builds the list and the lookup. Log in and role access come in Week 15.
+"""
+
+from models import Account, ROLES, Success, Error
+from hash_table import HashTable
+
+
+class AccountBook:
+    def __init__(self):
+        self.hash_table = HashTable()
+        self.accounts = []
+
+    @property
+    def last_probes(self):
+        return self.hash_table.last_probes
+
+    def add_account(self, user_id, user_name, role, password):
+        user_id = (user_id or "").strip().upper()
+        if user_id == "" or (user_name or "").strip() == "" or (password or "") == "":
+            return Error("Required field missing")
+        if role not in ROLES:
+            return Error("Role must be Student or Staff")
+        if self.hash_table.contains(user_id):
+            return Error("Duplicate user ID")
+        account = Account(user_id, user_name, role, password)
+        position = len(self.accounts)
+        self.accounts.append(account)
+        self.hash_table.insert(user_id, position)
+        return Success(account)
+
+    def find_account(self, user_id):
+        """Return the Account for a user ID, or None if it is not in the list."""
+        user_id = (user_id or "").strip().upper()
+        if user_id == "":
+            return None
+        position = self.hash_table.search(user_id)
+        if position == -1:
+            return None
+        return self.accounts[position]
