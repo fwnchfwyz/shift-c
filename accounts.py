@@ -39,3 +39,14 @@ class AccountBook:
         if position == -1:
             return None
         return self.accounts[position]
+
+    # FR-9: log in with a user ID and password
+    def log_in(self, user_id, password):
+        """Success(account) when the ID exists and the password matches; the same error otherwise."""
+        user_id = (user_id or "").strip().upper()
+        if user_id == "" or (password or "") == "":
+            return Error("User ID and password required")
+        account = self.find_account(user_id)
+        if account is None or account.password != password:
+            return Error("Invalid user ID or password")
+        return Success(account)

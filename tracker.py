@@ -5,7 +5,7 @@ The hash table maps a program code to the position of its record in global_array
 Messages and rules follow the pseudocode in Section 10 of the proposal.
 """
 
-from models import ProgramRecord, Success, Error
+from models import ProgramRecord, Success, Error, Message
 from hash_table import HashTable
 
 
@@ -88,3 +88,31 @@ class SlotTracker:
         self.global_array[position] = None
         self.count = self.count - 1
         return Success(record)
+
+    # FR-5 and FR-6: list the programs and find the one with the most remaining slots
+    def list_programs(self, available_only=False):
+        """One pass through the array. Returns Success((items, best)) or Message("No programs to display").
+
+        Removed positions (None) are skipped. With available_only, Full programs are skipped too.
+        best is the program with the most remaining slots; on a tie the earlier program wins.
+        """
+        items = []
+        best = None
+        for position in range(len(self.global_array)):
+            record = self.global_array[position]
+            if record is not None:                                   # skip positions left empty by a removal
+                if available_only is False or record.status != "Full":
+                    items.append(record)
+                    if best is None or record.remaining_slots > best.remaining_slots:
+                        best = record                                # strictly greater: the earlier record wins a tie
+        if len(items) == 0:
+            return Message("No programs to display")
+        return Success((items, best))
+
+    # FR-8: show the buckets, the load factor, and the entries examined by the last search
+    def view_hash_table(self):
+        lines = self.hash_table.bucket_view()
+        lines.append("Load factor: %d records / %d buckets = %.2f" % (
+            self.hash_table.entry_count(), self.hash_table.buckets, self.hash_table.load_factor()))
+        lines.append("Entries examined by the last search: %d" % self.hash_table.last_probes)
+        return lines

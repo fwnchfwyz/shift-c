@@ -71,3 +71,8 @@ def Success(value=None):
 
 def Error(message):
     return Result(False, None, message)
+
+
+def Message(text):
+    """An informational result (for example "No programs to display")."""
+    return Result(True, None, text)

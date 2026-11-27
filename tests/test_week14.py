@@ -20,7 +20,7 @@ class TestHashIndex(unittest.TestCase):
             self.assertEqual(hash_index(code), bucket, code)
 
     def test_account_ids(self):
-        expected = {"2026-0001": 6, "2026-9999": 6, "STAFF-01": 3}
+        expected = {"251010123": 6, "2026-9999": 6, "STAFF-01": 3}
         for user_id, bucket in expected.items():
             self.assertEqual(hash_index(user_id), bucket, user_id)
 
@@ -159,12 +159,12 @@ class TestAccounts(unittest.TestCase):
         load_sample_accounts(self.book)
 
     def test_lookup(self):
-        a = self.book.find_account("2026-0001")
+        a = self.book.find_account("251010123")
         self.assertEqual((a.user_name, a.role), ("Sample Student A", "Student"))
         self.assertEqual(self.book.find_account("STAFF-01").role, "Staff")
 
     def test_unknown_id_same_bucket(self):
-        self.assertIsNone(self.book.find_account("2026-9999"))   # hashes to bucket 6 like 2026-0001
+        self.assertIsNone(self.book.find_account("2026-9999"))   # hashes to bucket 6 like 251010123
         self.assertEqual(self.book.last_probes, 1)
         self.assertIsNone(self.book.find_account(""))
 

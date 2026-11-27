@@ -1,4 +1,4 @@
-"""Prints the Week 14 operation trace (steps 0 to 6 of Section 12.1) so you can compare it with the paper.
+"""Prints the operation trace of Section 12.1 (steps 0 to 11) so you can compare it with the paper.
 
 Run:  python run_trace.py
 """
@@ -33,9 +33,15 @@ print("\nStep 5: UPDATE BSCS to 30 taken ->", r, "| probes:", t.last_probes)
 r = t.find_program("BSIT")
 print("Step 6: SEARCH BSIT ->", r, "| probes:", t.last_probes)
 
-print("\n--- Sample accounts (lookup only; log in comes in Week 15) ---")
+items, best = t.list_programs(available_only=True).value
+print("Step 7: LIST (available only) ->", [(x.program_code, x.remaining_slots, x.status) for x in items],
+      "| most remaining:", best.program_code)
+
 book = AccountBook()
 load_sample_accounts(book)
-for uid in ("251010123", "251010213", "STAFF-01"):
-    a = book.find_account(uid)
-    print("%s -> bucket %d | probes %d | %s" % (uid, hash_index(uid), book.last_probes, a))
+print("\n--- Log in (steps 8 to 11) ---")
+for step, (uid, pw) in enumerate([("251010123", "pass2026"), ("251010123", "abc123"),
+                                  ("2026-9999", "pass2026"), ("STAFF-01", "staff2026")], start=8):
+    r = book.log_in(uid, pw)
+    print("Step %d: LOG IN %s (hash %d, bucket %d, %d probe) ->" % (
+        step, uid, hash_index(uid), hash_index(uid), book.last_probes), r)
