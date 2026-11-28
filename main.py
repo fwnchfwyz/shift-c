@@ -12,11 +12,15 @@ from ui import banner_lines, menu_header_lines, table_lines, divider, masked_inp
 
 
 def to_int(text):
-    """Turn typed text into a whole number; keep the text if it is not one (the system then rejects it)."""
-    try:
-        return int(text.strip())
-    except ValueError:
-        return text
+    """Turn typed text into a whole number (digits only, with an optional leading minus sign).
+
+    Anything else (for example 5.5, 1_0, +5, or forty) is returned unchanged, and the system rejects it.
+    """
+    s = text.strip()
+    digits = s[1:] if s.startswith("-") else s
+    if digits != "" and all(ch in "0123456789" for ch in digits):
+        return int(s)
+    return text
 
 
 class ShiftCApp:
@@ -118,6 +122,9 @@ class ShiftCApp:
 
     def list_all(self):
         choice = self.ask("1. All programs   2. Available programs only: ").strip()
+        if choice not in ("1", "2"):
+            self.say("Invalid choice")
+            return
         result = self.tracker.list_programs(available_only=(choice == "2"))
         if result.value is None:
             self.say(result.message)

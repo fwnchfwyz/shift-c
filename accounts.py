@@ -3,7 +3,7 @@
 Week 14 builds the list and the lookup. Log in and role access come in Week 15.
 """
 
-from models import Account, ROLES, Success, Error
+from models import Account, ROLES, Success, Error, clean_text
 from hash_table import HashTable
 
 
@@ -17,8 +17,8 @@ class AccountBook:
         return self.hash_table.last_probes
 
     def add_account(self, user_id, user_name, role, password):
-        user_id = (user_id or "").strip().upper()
-        if user_id == "" or (user_name or "").strip() == "" or (password or "") == "":
+        user_id = clean_text(user_id).upper()
+        if user_id == "" or clean_text(user_name) == "" or (not isinstance(password, str) or password == ""):
             return Error("Required field missing")
         if role not in ROLES:
             return Error("Role must be Student or Staff")
@@ -32,7 +32,7 @@ class AccountBook:
 
     def find_account(self, user_id):
         """Return the Account for a user ID, or None if it is not in the list."""
-        user_id = (user_id or "").strip().upper()
+        user_id = clean_text(user_id).upper()
         if user_id == "":
             return None
         position = self.hash_table.search(user_id)
@@ -43,8 +43,8 @@ class AccountBook:
     # FR-9: log in with a user ID and password
     def log_in(self, user_id, password):
         """Success(account) when the ID exists and the password matches; the same error otherwise."""
-        user_id = (user_id or "").strip().upper()
-        if user_id == "" or (password or "") == "":
+        user_id = clean_text(user_id).upper()
+        if user_id == "" or (not isinstance(password, str) or password == ""):
             return Error("User ID and password required")
         account = self.find_account(user_id)
         if account is None or account.password != password:

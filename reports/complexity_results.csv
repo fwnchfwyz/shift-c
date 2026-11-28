@@ -1,0 +1,25 @@
+Experiment,n,Buckets,Load factor,Avg probes (found),Max probes (found),Avg probes (not found),Other
+A: 7 buckets,5,7,0.71,1.6,3,0.77,
+A: 7 buckets,10,7,1.43,1.9,3,1.63,
+A: 7 buckets,50,7,7.14,4.62,12,6.84,
+A: 7 buckets,100,7,14.29,7.91,20,14.51,
+A: 7 buckets,500,7,71.43,36.67,87,71.14,
+A: 7 buckets,1000,7,142.86,72.1,153,141.79,
+A: 7 buckets,5000,7,714.29,358.22,765,716.83,
+B: buckets = n,5,7,0.71,1.2,2,0.8,
+B: buckets = n,10,10,1.0,1.3,2,1.0,
+B: buckets = n,50,50,1.0,1.4,3,0.97,
+B: buckets = n,100,100,1.0,1.67,4,1.69,
+B: buckets = n,500,500,1.0,5.25,20,8.04,
+B: buckets = n,1000,1000,1.0,8.98,30,15.77,
+B: buckets = n,5000,5000,1.0,42.22,130,79.69,
+C: worst case,5,7,0.71,3.0,5,,all codes in one bucket
+C: worst case,10,7,1.43,5.5,10,,all codes in one bucket
+C: worst case,50,7,7.14,25.5,50,,all codes in one bucket
+C: worst case,100,7,14.29,50.5,100,,all codes in one bucket
+C: worst case,500,7,71.43,250.5,500,,all codes in one bucket
+D: listing,5,,,,,,positions read = 5
+D: listing,10,,,,,,positions read = 10
+D: listing,100,,,,,,positions read = 100
+D: listing,1000,,,,,,positions read = 1000
+D: listing,5000,,,,,,positions read = 5000

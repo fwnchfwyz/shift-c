@@ -7,6 +7,11 @@ FEW_LIMIT = 5                      # largest remaining-slot count labeled "Few S
 ROLES = ("Student", "Staff")
 
 
+def clean_text(value):
+    """Typed text without leading and trailing spaces. Anything that is not text counts as empty."""
+    return value.strip() if isinstance(value, str) else ""
+
+
 def classify(remaining):
     """Status rule: Full = 0 remaining, Few Slots = 1 to FEW_LIMIT, Open = more than FEW_LIMIT."""
     if remaining == 0:

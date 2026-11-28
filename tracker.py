@@ -5,7 +5,7 @@ The hash table maps a program code to the position of its record in global_array
 Messages and rules follow the pseudocode in Section 10 of the proposal.
 """
 
-from models import ProgramRecord, Success, Error, Message
+from models import ProgramRecord, Success, Error, Message, clean_text
 from hash_table import HashTable
 
 
@@ -26,8 +26,8 @@ class SlotTracker:
     # FR-1: add a program (hash insert with chaining)
     def add_program(self, code, name, total_slots, slots_taken):
         # Step 1: clean and validate the inputs
-        code = (code or "").strip().upper()
-        name = (name or "").strip()
+        code = clean_text(code).upper()
+        name = clean_text(name)
         if code == "" or name == "":
             return Error("Required field missing")
         if not _is_whole_number(total_slots) or not _is_whole_number(slots_taken):
@@ -51,7 +51,7 @@ class SlotTracker:
 
     # FR-3: search a program by its code
     def find_program(self, code):
-        code = (code or "").strip().upper()
+        code = clean_text(code).upper()
         if code == "":
             return Error("Program code required")
         position = self.hash_search(code)
@@ -61,7 +61,7 @@ class SlotTracker:
 
     # FR-2: update the slots taken of a program
     def update_slots_taken(self, code, new_taken):
-        code = (code or "").strip().upper()
+        code = clean_text(code).upper()
         if code == "":
             return Error("Program code required")
         if not _is_whole_number(new_taken):
@@ -77,7 +77,7 @@ class SlotTracker:
 
     # FR-4: remove a program (the array position is left empty, other indexes stay valid)
     def remove_program(self, code):
-        code = (code or "").strip().upper()
+        code = clean_text(code).upper()
         if code == "":
             return Error("Program code required")
         position = self.hash_search(code)
