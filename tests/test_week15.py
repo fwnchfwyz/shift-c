@@ -101,7 +101,7 @@ class TestLoginAndRoles(unittest.TestCase):
         self.assertEqual(r.message, "Invalid user ID or password")
 
     def test_tc16_unknown_and_blank_id(self):                             # TC-16
-        r = self.book.log_in("2026-9999", "pass2026")
+        r = self.book.log_in("251010213", "pass2026")
         self.assertEqual(r.message, "Invalid user ID or password")
         self.assertEqual(self.book.last_probes, 1)                        # same bucket (6) as 251010123
         r = self.book.log_in("", "pass2026")

@@ -170,7 +170,7 @@ def tc15():
 
 def tc16():
     book = accounts()
-    r1 = book.log_in("2026-9999", "pass2026")
+    r1 = book.log_in("251010213", "pass2026")
     probes = book.last_probes
     r2 = book.log_in("", "pass2026")
     actual = 'Unknown ID: Error "%s" (bucket 6, %d probe); blank ID: Error "%s"' % (r1.message, probes, r2.message)
@@ -223,7 +223,7 @@ TESTS = [
      "Role Staff is shown; the Staff menu offers add, update, remove, search, list, and view hash table.", tc14),
     ("TC-15", "FR-9", "Invalid", "Log in with 251010123 and a wrong password (S-11).",
      'Error "Invalid user ID or password"; no menu opens.', tc15),
-    ("TC-16", "FR-9", "Invalid, missing, collision", "Log in with the unknown ID 2026-9999 (S-12) and with a blank user ID (S-13).",
+    ("TC-16", "FR-9", "Invalid, missing, collision", "Log in with the unknown ID 251010213 (S-12) and with a blank user ID (S-13).",
      "Both are rejected with an error; the unknown ID is searched in bucket 6 (1 probe) and not found.", tc16),
     ("TC-17", "FR-10", "Access control", "Log in as a student and look for the add, update, remove, and hash table view functions.",
      "These functions are not offered to the student, and the program records stay unchanged.", tc17),

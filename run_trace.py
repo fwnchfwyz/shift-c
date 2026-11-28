@@ -41,7 +41,7 @@ book = AccountBook()
 load_sample_accounts(book)
 print("\n--- Log in (steps 8 to 11) ---")
 for step, (uid, pw) in enumerate([("251010123", "pass2026"), ("251010123", "abc123"),
-                                  ("2026-9999", "pass2026"), ("STAFF-01", "staff2026")], start=8):
+                                  ("251010213", "pass2026"), ("STAFF-01", "staff2026")], start=8):
     r = book.log_in(uid, pw)
     print("Step %d: LOG IN %s (hash %d, bucket %d, %d probe) ->" % (
         step, uid, hash_index(uid), hash_index(uid), book.last_probes), r)
