@@ -1,4 +1,4 @@
-"""Screen layout for Shift+C: banner, dividers, aligned program table, and a masked password prompt."""
+# Console formatting helpers for banners, tables, and masked password input
 
 import getpass
 import sys
@@ -29,7 +29,7 @@ def menu_header_lines(account):
 
 
 def table_lines(records):
-    """Header, divider, and one aligned row per program record."""
+    # Format program records into aligned columns
     headers = ("CODE", "PROGRAM", "TOTAL", "TAKEN", "LEFT", "STATUS")
     code_w = max([len(headers[0])] + [len(r.program_code) for r in records])
     name_w = max([len(headers[1])] + [len(r.program_name) for r in records])
@@ -49,11 +49,7 @@ def table_lines(records):
 
 
 def masked_input(prompt="Password: "):
-    """Read a password and show * for each typed character.
-
-    On a Windows terminal this uses msvcrt. Anywhere else (or when the input is not a real
-    terminal) it falls back to getpass, which shows nothing while you type.
-    """
+    # Mask typed password characters with * on Windows console; fallback to getpass elsewhere
     if sys.platform == "win32" and sys.stdin.isatty():
         import msvcrt
         sys.stdout.write(prompt)
@@ -65,12 +61,12 @@ def masked_input(prompt="Password: "):
                 sys.stdout.write("\n")
                 sys.stdout.flush()
                 return "".join(chars)
-            if ch == "\x03":                          # Ctrl+C
+            if ch == "\x03":
                 raise KeyboardInterrupt
-            if ch in ("\x00", "\xe0"):                # special key (arrows, F-keys): skip its second code
+            if ch in ("\x00", "\xe0"):
                 msvcrt.getwch()
                 continue
-            if ch == "\b":                            # backspace
+            if ch == "\b":
                 if chars:
                     chars.pop()
                     sys.stdout.write("\b \b")

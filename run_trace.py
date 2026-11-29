@@ -1,7 +1,5 @@
-"""Prints the operation trace of Section 12.1 (steps 0 to 11) so you can compare it with the paper.
-
-Run:  python run_trace.py
-"""
+# Prints step-by-step operation trace (steps 0 to 11) for manual verification
+# Run: python run_trace.py
 
 from tracker import SlotTracker
 from accounts import AccountBook

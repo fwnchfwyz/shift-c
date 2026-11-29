@@ -1,9 +1,6 @@
-"""Runs the 17 test cases of the proposal (Section 13) against the real code and records the results.
+# Runs test cases TC-01 through TC-17 and saves results to reports/test_results.csv
+# Run: python test_plan.py
 
-Run:  python test_plan.py
-It prints a result for every test case, writes reports/test_results.csv, and exits with an error code
-if any test case fails. Each test case follows the procedure written in the proposal.
-"""
 
 import csv
 import os

@@ -1,9 +1,4 @@
-"""Program list: the array record store plus the hash table (FR-1 to FR-4).
-
-global_array keeps ProgramRecord objects in order of entry; a removed record leaves None.
-The hash table maps a program code to the position of its record in global_array.
-Messages and rules follow the pseudocode in Section 10 of the proposal.
-"""
+# Program list using a linear array and separate-chaining hash table (FR-1 to FR-8)
 
 from models import ProgramRecord, Success, Error, Message, clean_text
 from hash_table import HashTable
@@ -23,9 +18,8 @@ class SlotTracker:
     def last_probes(self):
         return self.hash_table.last_probes
 
-    # FR-1: add a program (hash insert with chaining)
+    # FR-1: add a new program
     def add_program(self, code, name, total_slots, slots_taken):
-        # Step 1: clean and validate the inputs
         code = clean_text(code).upper()
         name = clean_text(name)
         if code == "" or name == "":
@@ -34,10 +28,9 @@ class SlotTracker:
             return Error("Slots must be whole numbers")
         if total_slots < 1 or slots_taken < 0 or slots_taken > total_slots:
             return Error("Invalid slot values")
-        # Step 2: hash and duplicate check
         if self.hash_table.contains(code):
             return Error("Duplicate program code")
-        # Step 3: create the record, append it to the array, add an entry to the bucket
+
         record = ProgramRecord(code, name, total_slots, slots_taken)
         position = len(self.global_array)
         self.global_array.append(record)
@@ -45,11 +38,10 @@ class SlotTracker:
         self.count = self.count + 1
         return Success(record)
 
-    # Hash search: returns the array position, or -1 (the probe count is saved)
     def hash_search(self, code):
         return self.hash_table.search(code)
 
-    # FR-3: search a program by its code
+    # FR-3: search program by code
     def find_program(self, code):
         code = clean_text(code).upper()
         if code == "":
@@ -59,7 +51,7 @@ class SlotTracker:
             return Error("Program not found")
         return Success(self.global_array[position])
 
-    # FR-2: update the slots taken of a program
+    # FR-2: update slots taken
     def update_slots_taken(self, code, new_taken):
         code = clean_text(code).upper()
         if code == "":
@@ -75,7 +67,7 @@ class SlotTracker:
         record.set_slots_taken(new_taken)
         return Success(record)
 
-    # FR-4: remove a program (the array position is left empty, other indexes stay valid)
+    # FR-4: remove program (leave None so existing array indices stay valid)
     def remove_program(self, code):
         code = clean_text(code).upper()
         if code == "":
@@ -89,30 +81,26 @@ class SlotTracker:
         self.count = self.count - 1
         return Success(record)
 
-    # FR-5 and FR-6: list the programs and find the one with the most remaining slots
+    # FR-5 and FR-6: traverse array, optionally hide Full programs, and track most remaining slots
     def list_programs(self, available_only=False):
-        """One pass through the array. Returns Success((items, best)) or Message("No programs to display").
-
-        Removed positions (None) are skipped. With available_only, Full programs are skipped too.
-        best is the program with the most remaining slots; on a tie the earlier program wins.
-        """
         items = []
         best = None
         for position in range(len(self.global_array)):
             record = self.global_array[position]
-            if record is not None:                                   # skip positions left empty by a removal
+            if record is not None:
                 if available_only is False or record.status != "Full":
                     items.append(record)
                     if best is None or record.remaining_slots > best.remaining_slots:
-                        best = record                                # strictly greater: the earlier record wins a tie
+                        best = record
         if len(items) == 0:
             return Message("No programs to display")
         return Success((items, best))
 
-    # FR-8: show the buckets, the load factor, and the entries examined by the last search
+    # FR-8: display buckets, load factor, and last search probe count
     def view_hash_table(self):
         lines = self.hash_table.bucket_view()
         lines.append("Load factor: %d records / %d buckets = %.2f" % (
             self.hash_table.entry_count(), self.hash_table.buckets, self.hash_table.load_factor()))
         lines.append("Entries examined by the last search: %d" % self.hash_table.last_probes)
         return lines
+    

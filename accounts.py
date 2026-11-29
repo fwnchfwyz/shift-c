@@ -1,7 +1,4 @@
-"""Sample account list in a second hash table, keyed by user ID.
-
-Week 14 builds the list and the lookup. Log in and role access come in Week 15.
-"""
+# Account storage and login verification using a separate hash table
 
 from models import Account, ROLES, Success, Error, clean_text
 from hash_table import HashTable
@@ -31,7 +28,7 @@ class AccountBook:
         return Success(account)
 
     def find_account(self, user_id):
-        """Return the Account for a user ID, or None if it is not in the list."""
+        # Find account by user ID, or return None if not found
         user_id = clean_text(user_id).upper()
         if user_id == "":
             return None
@@ -40,9 +37,8 @@ class AccountBook:
             return None
         return self.accounts[position]
 
-    # FR-9: log in with a user ID and password
     def log_in(self, user_id, password):
-        """Success(account) when the ID exists and the password matches; the same error otherwise."""
+        # Validate user ID and password for login (FR-9)
         user_id = clean_text(user_id).upper()
         if user_id == "" or (not isinstance(password, str) or password == ""):
             return Error("User ID and password required")
